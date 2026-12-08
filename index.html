@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <title>奇美博物館一日遊</title>
+    <meta
+      name="claude:search"
+      content="台南奇美博物館一日遊行程網站（個人整理，非官方），以大英博物館《埃及之王：法老》特展為主，手機分頁式：行程、門票試算、交通、出發清單。含 VR《消失的法老》體驗時段。博物館式古典風格：黑色顆粒主視覺、襯線字、淺灰內容區、銅棕色方形按鈕。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Serif+TC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        const t = JSON.parse(localStorage.getItem("chimei-theme"));
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <style>
+      /* 博物館古典風：黑色顆粒主視覺＋淺灰內容區＋銅棕點綴，全部直角 */
+      :root {
+        color-scheme: light;
+        --black: #0b0b0b;
+        --paper: #f6f5f2;
+        --white: #fff;
+        --ink: #262626;
+        --mut: #6f6a63;
+        --line: #e2ddd4;
+        --copper: #9a6546;
+        --gold: #cfaa5e;
+        --on-copper: #fff;
+        --seg: var(--ink);
+        --on-seg: var(--paper);
+        --bar: rgba(255, 255, 255, 0.94);
+        --vr-line: var(--black);
+        --serif: "Noto Serif TC", "PMingLiU", serif;
+        --latin: "Cinzel", "Noto Serif TC", serif;
+        --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      /* 深色：夜間展廳，暖黑底＋提亮的銅色 */
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #11100e;
+        --white: #1a1815;
+        --ink: #ebe5da;
+        --mut: #a59e92;
+        --line: #2e2a25;
+        --copper: #c48a62;
+        --on-copper: #15110d;
+        --seg: var(--copper);
+        --on-seg: #15110d;
+        --bar: rgba(17, 16, 14, 0.9);
+        --vr-line: rgba(207, 170, 94, 0.35);
+        --black: #070706;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+        --paper: #11100e;
+          --white: #1a1815;
+          --ink: #ebe5da;
+          --mut: #a59e92;
+          --line: #2e2a25;
+          --copper: #c48a62;
+          --on-copper: #15110d;
+          --seg: var(--copper);
+          --on-seg: #15110d;
+          --bar: rgba(17, 16, 14, 0.9);
+          --vr-line: rgba(207, 170, 94, 0.35);
+          --black: #070706;
+        }
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font: 16px/1.75 var(--serif);
+        overflow-x: clip;
+        min-height: 100vh;
+        transition:
+          background-color 0.3s,
+          color 0.3s;
+        padding-bottom: calc(76px + env(safe-area-inset-bottom));
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        line-height: 1.25;
+        text-wrap: balance;
+        margin: 0;
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 max(18px, env(safe-area-inset-left));
+      }
+      .mut {
+        color: var(--mut);
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      a:focus-visible,
+      label:focus-within {
+        outline: 2px solid var(--copper);
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      /* 主視覺 */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        color: #eee;
+        background:
+          var(--grain),
+          radial-gradient(60% 80% at 78% 40%, #2a2a2a, transparent 70%),
+          var(--black);
+        padding: calc(44px + env(safe-area-inset-top)) 0 40px;
+      }
+      .hero {
+        border-bottom: 1px solid var(--line);
+      }
+      .total {
+        box-shadow: inset 0 1px 0 var(--vr-line);
+      }
+      .theme {
+        position: absolute;
+        z-index: 1;
+        top: calc(14px + env(safe-area-inset-top));
+        right: max(14px, env(safe-area-inset-right));
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(207, 170, 94, 0.45);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--gold);
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .theme:hover {
+        background: rgba(207, 170, 94, 0.14);
+      }
+      .theme svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .theme .sun,
+      [data-dark] .theme .moon {
+        display: none;
+      }
+      [data-dark] .theme .sun {
+        display: block;
+      }
+      .hero svg.pyr {
+        position: absolute;
+        right: -40px;
+        bottom: -10px;
+        width: min(62vw, 420px);
+        height: auto;
+        opacity: 0.22;
+        pointer-events: none;
+      }
+      .hero .wrap {
+        position: relative;
+      }
+      .kicker {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0 0 18px;
+        color: var(--gold);
+        font-size: 14px;
+        letter-spacing: 0.6em;
+        white-space: nowrap;
+      }
+      .kicker::before,
+      .kicker::after {
+        content: "";
+        width: 1px;
+        height: 1.4em;
+        background: var(--gold);
+        flex: none;
+      }
+      .kicker::after {
+        margin-left: -0.6em;
+      }
+      .hero h1 {
+        font-size: clamp(34px, 10vw, 56px);
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        background: linear-gradient(180deg, #fafafa 10%, #a9a9a9 60%, #e6e6e6 95%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero .en {
+        margin: 12px 0 0;
+        font: 600 clamp(15px, 4.2vw, 20px) / 1.2 var(--latin);
+        letter-spacing: 0.18em;
+        color: var(--gold);
+      }
+      .hero .date {
+        margin: 14px 0 0;
+        font: 400 clamp(17px, 5vw, 22px) / 1.2 var(--latin);
+        letter-spacing: 0.08em;
+        color: #ddd;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .hero .date i {
+        width: 36px;
+        height: 1px;
+        background: #999;
+      }
+      .hero .own {
+        margin: 22px 0 0;
+        font-size: 12px;
+        letter-spacing: 0.15em;
+        color: #8d8d8d;
+      }
+      .facts {
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+      }
+      .facts .wrap {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .facts span {
+        flex: none;
+        padding: 12px 16px;
+        font-size: 14px;
+        white-space: nowrap;
+        color: var(--mut);
+      }
+      .facts span + span {
+        border-left: 1px solid var(--line);
+      }
+      .facts span:first-child {
+        padding-left: 0;
+      }
+      .facts b {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      /* 分頁共用 */
+      main.wrap {
+        padding-top: 34px;
+      }
+      .page {
+        display: none;
+      }
+      .page.on {
+        display: block;
+        animation: in 0.35s ease;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+      .page > h2 {
+        font-size: clamp(26px, 7vw, 34px);
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+      }
+      .page > h2::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 48px;
+        height: 2px;
+        background: var(--copper);
+      }
+      .lead {
+        margin: 14px 0 20px;
+        color: var(--mut);
+      }
+      .box {
+        background: var(--white);
+        border: 1px solid var(--line);
+      }
+
+      /* 行程 */
+      .seg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border: 1px solid var(--seg);
+        margin-bottom: 24px;
+      }
+      .seg button {
+        border: 0;
+        background: none;
+        min-height: 46px;
+        cursor: pointer;
+        letter-spacing: 0.2em;
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--seg);
+        color: var(--on-seg);
+      }
+      .tl {
+        list-style: none;
+        margin: 0;
+        padding: 0 0 0 22px;
+        display: grid;
+        gap: 14px;
+        position: relative;
+      }
+      .tl::before {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 8px;
+        bottom: 8px;
+        width: 1px;
+        background: var(--line);
+      }
+      .tl li {
+        position: relative;
+        padding: 18px 18px 16px;
+        background: var(--white);
+        border: 1px solid var(--line);
+      }
+      .tl li::before {
+        content: "";
+        position: absolute;
+        left: -22px;
+        top: 26px;
+        width: 9px;
+        height: 9px;
+        background: var(--copper);
+      }
+      .tl .hd {
+        display: grid;
+        grid-template-columns: 4.2em minmax(0, 1fr);
+        gap: 12px;
+        align-items: baseline;
+      }
+      .tl time {
+        font: 600 20px/1 var(--latin);
+        color: var(--copper);
+        white-space: nowrap;
+      }
+      .tl h3 {
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .tl p {
+        margin: 8px 0 0;
+        color: var(--mut);
+        font-size: 15px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        padding: 0 8px;
+        border: 1px solid currentColor;
+        color: var(--mut);
+        margin: 10px 6px 0 0;
+        white-space: nowrap;
+      }
+      .tag.hot {
+        color: var(--copper);
+      }
+      .tag.fill {
+        background: var(--copper);
+        border-color: var(--copper);
+        color: var(--on-copper);
+      }
+      .tl li.xmas {
+        border-left: 3px solid var(--copper);
+      }
+      .tl li.vr {
+        background: var(--grain), var(--black);
+        border-color: var(--vr-line);
+        color: #eee;
+      }
+      .tl li.vr::before {
+        background: var(--gold);
+        outline: 3px solid rgba(207, 170, 94, 0.3);
+      }
+      .tl li.vr time {
+        color: var(--gold);
+      }
+      .tl li.vr p {
+        color: #b9b4ab;
+      }
+      .tl li.vr .tag {
+        color: var(--gold);
+      }
+      .vrbox {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 14px;
+        font-size: 14px;
+        padding: 12px 0 0;
+        border-top: 1px solid #333;
+        color: #b9b4ab;
+      }
+      .vrbox span::before {
+        content: "■ ";
+        color: var(--copper);
+        font-size: 10px;
+      }
+      .vrbox b {
+        color: #fff;
+        font-weight: 500;
+      }
+
+      /* 門票 */
+      .card {
+        padding: 4px 18px 0;
+        margin-bottom: 12px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        font-weight: 700;
+      }
+      .row small,
+      .opt small {
+        display: block;
+        color: var(--mut);
+        font-size: 13px;
+        font-weight: 400;
+      }
+      .step {
+        display: flex;
+        align-items: center;
+      }
+      .step button {
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        font-size: 18px;
+        cursor: pointer;
+      }
+      .step button:active {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .step output {
+        width: 2.2em;
+        text-align: center;
+        font: 600 18px var(--latin);
+      }
+      .opt {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        cursor: pointer;
+      }
+      .opt:last-of-type {
+        border-bottom: 0;
+      }
+      .opt input {
+        width: 20px;
+        height: 20px;
+        margin-top: 4px;
+        accent-color: var(--copper);
+        flex: none;
+      }
+      .total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin: 4px -18px 0;
+        padding: 18px;
+        background: var(--grain), var(--black);
+        color: #bbb;
+        letter-spacing: 0.15em;
+      }
+      .total strong {
+        font: 600 clamp(28px, 8.5vw, 38px) / 1 var(--latin);
+        letter-spacing: 0.02em;
+        color: var(--gold);
+        white-space: nowrap;
+      }
+
+      /* 交通 */
+      .route {
+        padding: 18px;
+        margin-bottom: 12px;
+      }
+      .route h3 {
+        font-size: 17px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+      }
+      .route p {
+        margin: 8px 0 0;
+        color: var(--mut);
+        font-size: 15px;
+      }
+      .num {
+        display: inline-grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        background: var(--copper);
+        color: var(--on-copper);
+        font: 600 14px var(--latin);
+        margin-right: 12px;
+        flex: none;
+      }
+
+      /* 清單 */
+      .chk {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        border: 1px solid var(--line);
+        background: var(--white);
+      }
+      .chk li + li {
+        border-top: 1px solid var(--line);
+      }
+      .chk label {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 14px 16px;
+        cursor: pointer;
+      }
+      .chk input {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--copper);
+        flex: none;
+        margin-top: 4px;
+      }
+      .chk input:checked + span {
+        text-decoration: line-through;
+        color: var(--mut);
+      }
+      .note {
+        font-size: 13px;
+        margin-top: 18px;
+      }
+
+      /* 浮動按鈕 */
+      .cta {
+        position: fixed;
+        right: max(14px, env(safe-area-inset-right));
+        bottom: calc(88px + env(safe-area-inset-bottom));
+        z-index: 6;
+        width: 72px;
+        height: 72px;
+        padding: 10px 12px;
+        background: var(--copper);
+        color: var(--on-copper);
+        text-decoration: none;
+        font-size: 15px;
+        line-height: 1.35;
+        letter-spacing: 0.25em;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      }
+      .cta[hidden] {
+        display: none;
+      }
+
+      /* 底部分頁列 */
+      .tabbar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 5;
+        padding: 0 max(8px, env(safe-area-inset-left)) env(safe-area-inset-bottom);
+        background: var(--bar);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line);
+      }
+      .tabbar nav {
+        max-width: 720px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .tabbar a {
+        display: grid;
+        justify-items: center;
+        gap: 2px;
+        padding: 9px 0 8px;
+        min-height: 60px;
+        color: var(--mut);
+        text-decoration: none;
+        font-size: 13px;
+        letter-spacing: 0.15em;
+        box-shadow: inset 0 2px 0 transparent;
+        transition:
+          color 0.2s,
+          box-shadow 0.2s;
+      }
+      .tabbar svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .tabbar a[aria-current="page"] {
+        color: var(--ink);
+        box-shadow: inset 0 2px 0 var(--copper);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <button class="theme" id="theme" type="button" aria-label="切換深色模式">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" /></svg>
+        <svg class="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+      </button>
+      <svg class="pyr" viewBox="0 0 400 260" aria-hidden="true">
+        <g fill="none" stroke="#cfaa5e" stroke-width="1.2">
+          <path d="M40 250 200 40 360 250Z" />
+          <path d="M200 40 230 250" />
+          <path d="M70 210h260M100 170h200M130 130h140M160 90h80" stroke-opacity=".5" />
+          <circle cx="318" cy="70" r="26" />
+        </g>
+      </svg>
+      <div class="wrap">
+        <p class="kicker">奇美博物館一日遊</p>
+        <h1>法老特展<br />＋VR 體驗</h1>
+        <p class="en">A DAY WITH THE PHARAOHS</p>
+        <p class="date">2026.12 <i></i> 2027.01.10</p>
+        <p class="own">個人行程整理・非官方網站</p>
+      </div>
+    </header>
+    <div class="facts">
+      <div class="wrap">
+        <span>開館 <b>9:30–17:30</b></span><span>特展最後入場 <b>16:30</b></span
+        ><span><b>週三</b> 休館</span><span>聖誕週末 <b>12/12・13・19・20</b></span>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <section class="page" id="plan">
+        <h2>行程</h2>
+        <p class="lead">從高鐵台南站出發的假日行程，特展、VR、常設展一次看完。</p>
+        <div class="seg" role="group" aria-label="行程版本">
+          <button type="button" data-v="normal" aria-pressed="true">一般週末</button>
+          <button type="button" data-v="xmas" aria-pressed="false">聖誕週末</button>
+        </div>
+        <ol class="tl" id="tl"></ol>
+      </section>
+
+      <section class="page" id="tickets">
+        <h2>門票試算</h2>
+        <p class="lead">一般票價格，實際以官網為準。</p>
+        <div class="box card">
+          <div class="row">
+            <div>全票<small>特展 580・常設展 200</small></div>
+            <div class="step" data-k="full">
+              <button type="button" aria-label="減少全票">−</button><output>2</output
+              ><button type="button" aria-label="增加全票">＋</button>
+            </div>
+          </div>
+          <div class="row">
+            <div>優惠票<small>7–22 歲、65 歲以上、設籍台南等｜特展 480・常設展 150</small></div>
+            <div class="step" data-k="disc">
+              <button type="button" aria-label="減少優惠票">−</button><output>0</output
+              ><button type="button" aria-label="增加優惠票">＋</button>
+            </div>
+          </div>
+          <div class="row">
+            <div>未滿 7 歲<small>特展、常設展都免費</small></div>
+            <div class="step" data-k="kid">
+              <button type="button" aria-label="減少兒童">−</button><output>0</output
+              ><button type="button" aria-label="增加兒童">＋</button>
+            </div>
+          </div>
+          <label class="opt"
+            ><input type="checkbox" id="perm" checked /><span
+              >加買常設展<small>西洋藝術、樂器、兵器、動物廳</small></span
+            ></label
+          >
+          <label class="opt"
+            ><input type="checkbox" id="vr" checked /><span
+              >VR《消失的法老》線上預購每人 680 元<small
+                >現場買要 800 元（優惠 750），建議先在官網買。VR
+                票送當日常設展，勾選後不另算常設展。限 8 歲以上，只算全票與優惠票人數。</small
+              ></span
+            ></label
+          >
+          <label class="opt"
+            ><input type="checkbox" id="xm" /><span
+              >聖誕週末入園，預售 300 元／人<small
+                >12 歲以下免費，活動期間常設展免費（勾選後不另算常設展）。只算全票人數，優惠票裡有
+                12 歲以上的人要自己再加。</small
+              ></span
+            ></label
+          >
+          <div class="total">
+            <span id="who">2 人</span><strong id="sum">NT$2,520</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="go">
+        <h2>交通</h2>
+        <p class="lead">台南市仁德區文華路二段 66 號（台南都會公園內）</p>
+        <div class="box route">
+          <h3><span class="num">1</span>高鐵快捷公車 H31</h3>
+          <p>最省事。從高鐵台南站搭 H31 台南市政府線，約 15 分鐘到。</p>
+        </div>
+        <div class="box route">
+          <h3><span class="num">2</span>台鐵沙崙線 → 保安站</h3>
+          <p>
+            高鐵台南站轉台鐵沙崙線到保安站，下車走路約 15 分鐘；也可以在保安轉運站轉乘紅 3、紅
+            3-1、紅 4 公車。
+          </p>
+        </div>
+        <div class="box route">
+          <h3><span class="num">3</span>計程車</h3>
+          <p>
+            高鐵台南站到博物館約 4 公里，車程約 10
+            分鐘。聖誕週末晚上離開時可能比較難叫車，建議提早預約。
+          </p>
+        </div>
+        <div class="box route">
+          <h3><span class="num">✦</span>高鐵國旅聯票</h3>
+          <p>買特展聯票，高鐵票打 85 折，還送一份台南伴手禮。</p>
+        </div>
+      </section>
+
+      <section class="page" id="list">
+        <h2>出發清單</h2>
+        <p class="lead">打勾會記在這支手機上。</p>
+        <ul class="chk" id="chk"></ul>
+        <p class="note mut">
+          打勾紀錄只存在你這台裝置的瀏覽器裡。資料整理自奇美博物館官網與新聞報導（2026/12/8），出發前請到
+          chimeimuseum.org 再確認一次。
+        </p>
+      </section>
+    </main>
+
+    <a class="cta" id="cta" href="#tickets">門票<br />試算</a>
+
+    <div class="tabbar">
+      <nav aria-label="分頁">
+        <a href="#plan"
+          ><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" /></svg
+          >行程</a
+        >
+        <a href="#tickets"
+          ><svg viewBox="0 0 24 24">
+            <path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V5H3z" />
+            <path d="M10 5v14" /></svg
+          >門票</a
+        >
+        <a href="#go"
+          ><svg viewBox="0 0 24 24">
+            <rect x="5" y="3" width="14" height="14" rx="3" />
+            <path d="M5 11h14M8 21l2-4M16 21l-2-4" />
+            <circle cx="9" cy="14" r=".5" />
+            <circle cx="15" cy="14" r=".5" /></svg
+          >交通</a
+        >
+        <a href="#list"
+          ><svg viewBox="0 0 24 24">
+            <path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" /></svg
+          >清單</a
+        >
+      </nav>
+    </div>
+
+    <script>
+      {
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+        const ls = {
+          get(k, d) {
+            try {
+              const v = localStorage.getItem(k);
+              return v == null ? d : JSON.parse(v);
+            } catch (e) {
+              return d;
+            }
+          },
+          set(k, v) {
+            try {
+              localStorage.setItem(k, JSON.stringify(v));
+            } catch (e) {}
+          },
+        };
+
+        /* 行程 */
+        const VR = [
+          "13:15",
+          "VR《消失的法老》",
+          "二樓 VR 體驗廳。跟著虛擬導遊走進古夫金字塔平常不開放的甬道，看木乃伊製作、搭太陽船，最後登上 146 公尺高的塔頂。走路式體驗，穿好走的鞋。",
+          ["VR", "必玩"],
+          true,
+        ];
+        const plans = {
+          normal: [
+            ["08:50", "抵達高鐵台南站", "搭 H31 或計程車到奇美，約 10–15 分鐘。", ["交通"]],
+            [
+              "09:30",
+              "開館，先看《埃及之王：法老》",
+              "一樓特展廳，有 280 件大英博物館的文物，分成 7 大主題，還有 28 噸的巨型石雕。建議留 2–2.5 小時，拿預約好的快速入場時段直接進場。",
+              ["特展", "必看"],
+            ],
+            [
+              "12:00",
+              "午餐：義薩芭蒂 Isabati",
+              "館內的駐館餐廳，今年配合特展推出新菜單，例如金字塔造型的「金字塔庫莎麗」。吃完直接上二樓。",
+              ["用餐"],
+            ],
+            VR,
+            [
+              "14:15",
+              "常設展",
+              "VR 票送當日常設展。看完古埃及，接著看希臘羅馬以後的西洋藝術，再逛樂器、兵器、動物廳。",
+              ["常設展"],
+            ],
+            [
+              "16:15",
+              "戶外園區散步",
+              "阿波羅噴泉、奧林帕斯橋、湖邊的河馬家族雕像，傍晚光線最適合拍照。",
+              ["拍照"],
+            ],
+            [
+              "17:30",
+              "閉館・聖誕樹點燈",
+              "13 米高的藍金聖誕樹每天 17:30–22:00 點燈，展到 2027/1/12。",
+              ["夜景"],
+            ],
+            ["18:30", "回高鐵台南站", "站旁有三井 OUTLET，可以順路吃晚餐。", ["交通"]],
+          ],
+          xmas: [
+            ["08:50", "抵達高鐵台南站", "聖誕週末人潮多，盡量早點到。", ["交通"]],
+            [
+              "09:30",
+              "開館，先看《埃及之王：法老》",
+              "特展放在早上人比較少。留 2–2.5 小時，用快速入場預約直接進場。",
+              ["特展", "必看"],
+            ],
+            [
+              "11:50",
+              "午餐：義薩芭蒂 Isabati",
+              "館內餐廳，週末建議先訂位，吃快一點，接著去 VR。",
+              ["用餐"],
+            ],
+            [
+              "12:45",
+              "VR《消失的法老》",
+              VR[2] + " 聖誕週末下午人多，提早到中午場次。",
+              VR[3],
+              true,
+            ],
+            [
+              "13:30",
+              "常設展",
+              "聖誕週末活動期間常設展免費開放，動物廳還有「王者之姿」導覽。",
+              ["常設展"],
+            ],
+            [
+              "14:15",
+              "聖誕老公公開場舞會",
+              "館內大廳開場，14:20 起在繆思廣場有遊行見面會。14:00 起入園要買聖誕週末票。",
+              ["聖誕", "需購票"],
+            ],
+            [
+              "15:00",
+              "異國美食市集・表演",
+              "超過百攤市集，還有埃及舞（12/12、13）、羅馬士兵遊行（12/19）等表演；水景庭園有 DJ 派對。",
+              ["聖誕"],
+            ],
+            ["17:30", "聖誕樹點燈", "13 米高的藍金聖誕樹亮燈，最熱門的拍照時段。", ["夜景"]],
+            [
+              "18:15",
+              "廣場聖誕大舞會",
+              "繆思廣場先有舞步教學，18:30 開始大舞會；之後可以看戶外星光電影。",
+              ["聖誕"],
+            ],
+            [
+              "20:30",
+              "聖誕老公公見面會",
+              "最後一場合照，活動到 22:00 結束。叫車回高鐵站要提早預約。",
+              ["聖誕", "交通"],
+            ],
+          ],
+        };
+        const vrInfo = `<div class="vrbox"><span>長度 <b>約 45 分鐘</b></span><span>年齡 <b>8 歲以上</b></span><span>線上 <b>680 元</b></span><span>現場 <b>800／750 元</b></span><span>最後入場 <b>16:30</b></span><span>贈 <b>當日常設展</b></span></div>`;
+        const tagCls = { 必看: " fill", 必玩: " fill", 需購票: " fill", 特展: " hot", VR: " hot", 聖誕: " hot" };
+        const tl = document.getElementById("tl");
+        const render = (v) => {
+          tl.innerHTML = plans[v]
+            .map(
+              ([t, h, p, tags, isVr]) =>
+                `<li class="${isVr ? "vr" : tags.includes("聖誕") ? "xmas" : ""}"><div class="hd"><time>${t}</time><h3>${esc(h)}</h3></div><p>${esc(p)}</p>${isVr ? vrInfo : ""}${tags.map((g) => `<span class="tag${tagCls[g] || ""}">${esc(g)}</span>`).join("")}</li>`,
+            )
+            .join("");
+          document
+            .querySelectorAll(".seg button")
+            .forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
+          ls.set("chimei-v", v);
+        };
+        document
+          .querySelectorAll(".seg button")
+          .forEach((b) => b.addEventListener("click", () => render(b.dataset.v)));
+        render(plans[ls.get("chimei-v", "normal")] ? ls.get("chimei-v", "normal") : "normal");
+
+        /* 深色模式 */
+        const root = document.documentElement,
+          mq = matchMedia("(prefers-color-scheme: dark)"),
+          themeBtn = document.getElementById("theme");
+        const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : mq.matches);
+        const syncTheme = () => {
+          const d = isDark();
+          root.toggleAttribute("data-dark", d);
+          themeBtn.setAttribute("aria-label", d ? "切換淺色模式" : "切換深色模式");
+          themeBtn.setAttribute("aria-pressed", d);
+        };
+        themeBtn.addEventListener("click", () => {
+          root.dataset.theme = isDark() ? "light" : "dark";
+          ls.set("chimei-theme", root.dataset.theme);
+          syncTheme();
+        });
+        mq.addEventListener("change", syncTheme);
+        syncTheme();
+
+        /* 分頁 */
+        const pages = ["plan", "tickets", "go", "list"];
+        const show = () => {
+          const h = location.hash.slice(1),
+            p = pages.includes(h) ? h : "plan";
+          pages.forEach((x) => document.getElementById(x).classList.toggle("on", x === p));
+          document.getElementById("cta").hidden = p === "tickets";
+          document
+            .querySelectorAll(".tabbar a")
+            .forEach((a) =>
+              a.getAttribute("href") === "#" + p
+                ? a.setAttribute("aria-current", "page")
+                : a.removeAttribute("aria-current"),
+            );
+        };
+        addEventListener("hashchange", () => {
+          show();
+          scrollTo({ top: document.querySelector("main").offsetTop - 12, behavior: "smooth" });
+        });
+        show();
+
+        /* 門票 */
+        const n = { full: 2, disc: 0, kid: 0 };
+        const calc = () => {
+          const perm = document.getElementById("perm").checked,
+            vr = document.getElementById("vr").checked,
+            xm = document.getElementById("xm").checked;
+          let s = n.full * 580 + n.disc * 480;
+          if (vr) s += (n.full + n.disc) * 680;
+          else if (perm && !xm) s += n.full * 200 + n.disc * 150;
+          if (xm) s += n.full * 300;
+          document.getElementById("sum").textContent = "NT$" + s.toLocaleString("en-US");
+          document.getElementById("who").textContent = n.full + n.disc + n.kid + " 人";
+        };
+        document.querySelectorAll(".step").forEach((st) => {
+          const k = st.dataset.k,
+            [m, , p] = st.children,
+            o = st.querySelector("output");
+          m.addEventListener("click", () => {
+            n[k] = Math.max(0, n[k] - 1);
+            o.textContent = n[k];
+            calc();
+          });
+          p.addEventListener("click", () => {
+            n[k] = Math.min(20, n[k] + 1);
+            o.textContent = n[k];
+            calc();
+          });
+        });
+        ["perm", "vr", "xm"].forEach((id) =>
+          document.getElementById(id).addEventListener("change", calc),
+        );
+        calc();
+
+        /* 清單 */
+        const items = [
+          "官網買好特展票（或高鐵國旅聯票）",
+          "預約特展「快速入場」時段",
+          "確認不是週三（休館）",
+          "帶證件（優惠票要核對身分）",
+          "聖誕週末：預售票 300 元，賣到 12/19",
+          "官網線上預購 VR 票（比現場便宜 120 元）",
+          "訂好高鐵來回車次",
+          "手機和耳機（免費語音導覽）",
+          "午餐訂位：義薩芭蒂",
+          "薄外套（晚上看聖誕樹會冷）",
+        ];
+        const done = ls.get("chimei-chk", {}) || {};
+        const ul = document.getElementById("chk");
+        ul.innerHTML = items
+          .map(
+            (t, i) =>
+              `<li><label><input type="checkbox" id="c${i}" ${done["c" + i] ? "checked" : ""}><span>${esc(t)}</span></label></li>`,
+          )
+          .join("");
+        ul.addEventListener("change", (e) => {
+          done[e.target.id] = e.target.checked;
+          ls.set("chimei-chk", done);
+        });
+      }
+    </script>
+  </body>
+</html>
