@@ -23,15 +23,41 @@
     },
   };
   const foodCount = FOOD.reduce((n, g) => n + g.items.length, 0);
+  const scrollBehavior = () =>
+    matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
 
   /* ---------- 行程 ---------- */
   const vrInfo = `<div class="vrbox"><span>長度 <b>約 45 分鐘</b></span><span>年齡 <b>8 歲以上</b></span><span>線上 <b>680 元</b></span><span>現場 <b>800／750 元</b></span><span>地點 <b>二樓 VR 體驗廳</b></span><span>贈 <b>當日常設展</b></span></div>`;
   const foodLink = `<a class="more" href="#food">看 ${foodCount} 家餐廳與地圖</a>`;
-  const tagCls = { 必看: " fill", 必玩: " fill", 特展: " hot", VR: " hot", "12 選 1": " hot" };
+  const reservations = {
+    vr: {
+      note: "10:15 報到・二樓 VR 體驗廳",
+      label: "預購 VR",
+      url: "https://chimeimuseum.fonticket.com/ticket/Online_VR",
+    },
+    exhibition: {
+      note: "一樓特展廳・建議 13:15 抵達",
+      label: "預約快速入場",
+      url: "https://www.chimeimuseum.org/special-exhibition/68a68f0a422a6/692ea1a77202a",
+    },
+  };
   const tl = $("tl");
+  const renderStop = ([time, title, description, tags, kind]) => {
+    const reservation = reservations[kind];
+    const extra = kind === "vr" ? vrInfo : kind === "food" ? foodLink : "";
+    return `<li${reservation ? ' class="featured"' : ""}>
+      <details>
+        <summary>
+          <div class="hd"><time datetime="${time}">${time}</time><h5>${esc(title)}</h5></div>
+          <div class="tags">${tags.map((tag) => `<span class="tag">${esc(tag)}</span>`).join("")}</div>
+        </summary>
+        <div class="bd"><p>${esc(description)}</p>${extra}</div>
+      </details>
+      ${reservation ? `<div class="slot-meta"><span>${reservation.note}</span><a href="${reservation.url}" target="_blank" rel="noopener">${reservation.label} ↗</a></div>` : ""}
+    </li>`;
+  };
   tl.innerHTML = PLAN.map(
-    ([t, h, p, tags, kind]) =>
-      `<li class="${kind === "vr" ? "vr" : ""}"><details><summary><div class="hd"><time>${t}</time><h3>${esc(h)}</h3></div><div class="tags">${tags.map((g) => `<span class="tag${tagCls[g] || ""}">${esc(g)}</span>`).join("")}</div></summary><div class="bd"><p>${esc(p)}</p>${kind === "vr" ? vrInfo : kind === "food" ? foodLink : ""}</div></details></li>`,
+    ([period, stops]) => `<section class="timeline-period"><h4>${esc(period)}</h4><ol class="tl">${stops.map(renderStop).join("")}</ol></section>`,
   ).join("");
   $("foodN").textContent = foodCount;
 
@@ -66,7 +92,7 @@
 
   $("spots").innerHTML = FOOD.map(
     (g) =>
-      `<h3 class="grp">${esc(g.group)}</h3>` +
+      `<h3 class="grp" id="${g.id}" tabindex="-1">${esc(g.group)}</h3>` +
       g.items
         .map(
           (it) =>
@@ -74,6 +100,13 @@
         )
         .join(""),
   ).join("");
+  document.querySelectorAll("[data-meal]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const heading = $(button.dataset.meal);
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ behavior: scrollBehavior() });
+    });
+  });
 
   // 地圖：第一次打開用餐頁才載入 Leaflet
   let map,
@@ -176,7 +209,6 @@
     const h = location.hash.slice(1),
       p = pages.includes(h) ? h : "plan";
     pages.forEach((x) => $(x).classList.toggle("on", x === p));
-    $("cta").hidden = p === "tickets" || p === "food";
     document
       .querySelectorAll(".tabbar a")
       .forEach((a) =>
@@ -184,9 +216,17 @@
       );
     if (p === "food") requestAnimationFrame(initMap);
   };
+  const scrollToGuide = () => $("guide").scrollIntoView({ behavior: scrollBehavior() });
   addEventListener("hashchange", () => {
     show();
-    scrollTo({ top: document.querySelector("main").offsetTop - 12, behavior: "smooth" });
+    scrollToGuide();
+  });
+  document.querySelector(".hero-actions").addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      scrollToGuide();
+    }
   });
   show();
 

@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="theme-color" content="#18140f" />
     <title>奇美博物館一日遊</title>
     <meta
-      name="claude:search"
-      content="台南奇美博物館一日遊行程網站（個人整理，非官方），以大英博物館《埃及之王：法老》特展為主，手機分頁式：行程、用餐（附地圖與距離）、門票試算、交通、出發清單。含 VR《消失的法老》體驗時段。博物館式古典風格：黑色顆粒主視覺、襯線字、淺灰內容區、銅棕色方形按鈕。"
+      name="description"
+      content="奇美博物館一日遊的個人行程，整理《埃及之王：法老》特展、VR 體驗、餐廳地圖、門票試算與交通資訊。"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Serif+TC:wght@400;500;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Serif+TC:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -24,53 +24,117 @@
   </head>
   <body>
     <header class="hero">
-      <button class="theme" id="theme" type="button" aria-label="切換深色模式">
-        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" /></svg>
-        <svg class="sun" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-        </svg>
-      </button>
-      <svg class="pyr" viewBox="0 0 400 260" aria-hidden="true">
-        <g fill="none" stroke="#cfaa5e" stroke-width="1.2">
-          <path d="M40 250 200 40 360 250Z" />
-          <path d="M200 40 230 250" />
-          <path d="M70 210h260M100 170h200M130 130h140M160 90h80" stroke-opacity=".5" />
-          <circle cx="318" cy="70" r="26" />
-        </g>
-      </svg>
-      <div class="wrap">
-        <p class="kicker">奇美博物館一日遊</p>
-        <h1>法老特展<br />＋VR 體驗</h1>
-        <p class="en">A DAY WITH THE PHARAOHS</p>
-        <p class="date">2026.12.17 <i></i> THU</p>
+      <div class="hero-art" aria-hidden="true">
+        <img src="assets/pharaoh.jpg" alt="" width="1536" height="1024" fetchpriority="high" />
+      </div>
+      <div class="masthead wrap">
+        <p class="brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M3 26 16 5l13 21H3Zm6-9h14M13 26l3-21" />
+          </svg>
+          奇美博物館一日遊
+        </p>
+        <button class="theme" id="theme" type="button" aria-label="切換深色模式">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" />
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+            />
+          </svg>
+        </button>
+      </div>
+      <div class="hero-content wrap">
+        <div class="hero-copy">
+          <p class="en" lang="en">A Day with the Pharaohs</p>
+          <h1>埃及之王<span>法老特展與 VR 體驗</span></h1>
+          <p class="date"><time datetime="2026-12-17">2026.12.17</time><span>週四</span></p>
+          <div class="hero-actions">
+            <a class="jump primary" href="#plan">查看行程 <span aria-hidden="true">↓</span></a>
+            <a class="jump" href="#tickets">門票試算 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
         <p class="own">個人行程整理・非官方網站</p>
+        <p class="art-note">法老石像示意圖</p>
       </div>
     </header>
     <div class="facts">
-      <div class="wrap">
-        <span><b>12/17</b> 週四</span><span>VR <b>10:30</b></span><span>高雄 <b>開車</b></span
-        ><span>開館 <b>9:30–17:30</b></span><span>特展最後入場 <b>16:30</b></span>
-      </div>
+      <dl class="wrap">
+        <div><dt>高雄出發</dt><dd>08:40</dd><dd class="fact-note">開車前往仁德</dd></div>
+        <div><dt>VR 體驗</dt><dd>10:30</dd><dd class="fact-note">10:15 報到</dd></div>
+        <div><dt>法老特展</dt><dd>13:30</dd><dd class="fact-note">建議預約</dd></div>
+      </dl>
     </div>
 
-    <main class="wrap">
+    <div class="tabbar">
+      <nav aria-label="分頁">
+        <a href="#plan"
+          ><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" /></svg
+          >行程</a
+        >
+        <a href="#food"
+          ><svg viewBox="0 0 24 24">
+            <path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.5-3 4-3 7v3h3" /></svg
+          >用餐</a
+        >
+        <a href="#tickets"
+          ><svg viewBox="0 0 24 24">
+            <path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V5H3z" />
+            <path d="M10 5v14" /></svg
+          >門票</a
+        >
+        <a href="#go"
+          ><svg viewBox="0 0 24 24">
+            <rect x="5" y="3" width="14" height="14" rx="3" />
+            <path d="M5 11h14M8 21l2-4M16 21l-2-4" />
+            <circle cx="9" cy="14" r=".5" />
+            <circle cx="15" cy="14" r=".5" /></svg
+          >交通</a
+        >
+        <a href="#list"
+          ><svg viewBox="0 0 24 24">
+            <path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" /></svg
+          >清單</a
+        >
+      </nav>
+    </div>
+
+    <main class="wrap" id="guide">
       <section class="page" id="plan">
-        <h2>行程</h2>
-        <p class="lead">從高雄開車，平日人少，特展、VR、常設展一次看完，傍晚看聖誕樹點燈。</p>
-        <div class="tools">
-          <span>點每一項看細節・午餐有 <b id="foodN">12</b> 個選擇</span>
-          <button class="ghost" type="button" id="all" aria-expanded="false">全部展開</button>
+        <div class="plan-intro">
+          <h2>一日行程</h2>
+          <p class="lead">從高雄開車出發，上午體驗 VR，午後看法老特展。常設展挑一廳慢慢看，晚餐可到三井或直接回高雄。</p>
+          <a class="more" href="#food">查看 <b id="foodN">12</b> 個用餐選擇</a>
         </div>
-        <ol class="tl" id="tl"></ol>
+        <div class="plan-schedule">
+          <div class="tools">
+            <h3>行程時間表</h3>
+            <button class="ghost" type="button" id="all" aria-expanded="false" aria-controls="tl">全部展開</button>
+          </div>
+          <div id="tl"></div>
+        </div>
       </section>
 
       <section class="page" id="food">
         <h2>用餐</h2>
-        <p class="lead">距離和時間都從奇美博物館開車算起，是一般路況的估算。點編號或「地圖位置」可以在地圖上看。</p>
+        <p class="lead">
+          距離和時間都從奇美博物館開車算起，是一般路況的估算。點編號或「地圖位置」可以在地圖上看。
+        </p>
+        <div class="meal-jumps" role="group" aria-label="快速跳到用餐選擇">
+          <button class="ghost" type="button" data-meal="meal-museum">館內午餐 <small>省去移車</small></button>
+          <button class="ghost" type="button" data-meal="meal-rende">館外午餐 <small>仁德與歸仁</small></button>
+          <button class="ghost" type="button" data-meal="meal-mitsui">三井晚餐 <small>順路用餐</small></button>
+        </div>
         <div class="mapbox box"><div id="map" role="region" aria-label="餐廳地圖"></div></div>
         <div id="spots"></div>
-        <p class="note mut">店家資訊整理自網路文章與報導，營業時間出發前請再確認。底圖 © Esri，座標來自 OpenStreetMap，開車時間由 OSRM 估算。</p>
+        <p class="note mut">
+          店家資訊整理自網路文章與報導，營業時間出發前請再確認。底圖 © Esri，座標來自
+          OpenStreetMap，開車時間由 OSRM 估算。
+        </p>
       </section>
 
       <section class="page" id="tickets">
@@ -118,9 +182,7 @@
               ></span
             ></label
           >
-          <div class="total">
-            <span id="who">2 人</span><strong id="sum">NT$2,700</strong>
-          </div>
+          <div class="total"><span id="who">2 人</span><strong id="sum">NT$2,700</strong></div>
         </div>
       </section>
 
@@ -154,7 +216,10 @@
         </div>
         <div class="box route">
           <h3><span class="num">4</span>回程：約 50 分鐘</h3>
-          <p>從三井 OUTLET 接台 86，往西到仁德系統交流道上國道 1 號南下，或往東接國道 3 號南下，看當下路況選一條。</p>
+          <p>
+            從三井 OUTLET 接台 86，往西到仁德系統交流道上國道 1 號南下，或往東接國道 3
+            號南下，看當下路況選一條。
+          </p>
         </div>
         <p class="note mut">停車資訊整理自旅遊網站，費率以現場公告為準。</p>
       </section>
@@ -169,43 +234,6 @@
         </p>
       </section>
     </main>
-
-    <a class="cta" id="cta" href="#tickets">門票<br />試算</a>
-
-    <div class="tabbar">
-      <nav aria-label="分頁">
-        <a href="#plan"
-          ><svg viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 7v5l3 2" /></svg
-          >行程</a
-        >
-        <a href="#food"
-          ><svg viewBox="0 0 24 24">
-            <path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.5-3 4-3 7v3h3" /></svg
-          >用餐</a
-        >
-        <a href="#tickets"
-          ><svg viewBox="0 0 24 24">
-            <path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V5H3z" />
-            <path d="M10 5v14" /></svg
-          >門票</a
-        >
-        <a href="#go"
-          ><svg viewBox="0 0 24 24">
-            <rect x="5" y="3" width="14" height="14" rx="3" />
-            <path d="M5 11h14M8 21l2-4M16 21l-2-4" />
-            <circle cx="9" cy="14" r=".5" />
-            <circle cx="15" cy="14" r=".5" /></svg
-          >交通</a
-        >
-        <a href="#list"
-          ><svg viewBox="0 0 24 24">
-            <path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" /></svg
-          >清單</a
-        >
-      </nav>
-    </div>
 
     <script src="js/data.js"></script>
     <script src="js/app.js"></script>
